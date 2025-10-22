@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Master Bash for Bioinformatics - Course Lectures</title>
+</head>
+<body>
+
+    <h1>Master Bash for Bioinformatics</h1>
+
+    <!-- Lecture 1 -->
+    <section>
+        <h2>Lecture 1: Introduction to Linux for Bioinformatics | Bioinformatics Data Analysis Ep. 1</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/V1WI2B_EUPE" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes</h3>
+        <ul>
+            <li><strong>What is Linux and why it matters for bioinformatics</strong>
+                <ul>
+                    <li>Linux is an open-source, UNIX-like operating system widely used in research and production because of its robustness, scriptability, and ecosystem of tools suited to high-throughput data.</li>
+                    <li>Most bioinformatics software is developed and tested on Linux; command-line usage enables automation, reproducibility, and integration with cluster/HPC and cloud systems.</li>
+                    <li>Linux distributions commonly used: Ubuntu/Debian (user-friendly), CentOS/RHEL (enterprise/HPC), and lightweight distributions for containers.</li>
+                </ul>
+            </li>
+
+            <li><strong>Core concepts you must understand</strong>
+                <ul>
+                    <li>File system layout: /home for users, /etc for configuration, /usr for installed programs, /var for variable data — knowing where files live prevents confusion when installing or locating outputs.</li>
+                    <li>Text streams and pipelines: understanding stdin, stdout, stderr and how to pipe commands with | is essential for chaining tools without writing intermediate files.</li>
+                    <li>Permissions and users: read/write/execute bits, chown/chmod, sudo usage — crucial when installing software or running tools on shared systems.</li>
+                    <li>Processes and job control: backgrounding (&), foregrounding, nohup, screen and tmux for long-running analyses on remote servers.</li>
+                </ul>
+            </li>
+
+            <li><strong>Terminal basics for bioinformaticians</strong>
+                <ul>
+                    <li>Navigating directories: pwd, cd, ls with flags (ls -lh, ls -la) — practice to quickly inspect directories holding large datasets.</li>
+                    <li>Working with files: cat, less, head, tail, split, wc — used to inspect fastq/fasta headers, glimpse large files and count records.</li>
+                    <li>Editing: nano, vi/vim — learn minimal editing operations to fix configuration files or change script parameters on remote nodes.</li>
+                </ul>
+            </li>
+
+            <li><strong>Why command-line and scripting beats GUIs for large datasets</strong>
+                <ul>
+                    <li>Automation: scripts let you run identical operations on hundreds of samples; manual GUIs are error-prone and slow.</li>
+                    <li>Reproducibility: scripts can be version-controlled and re-run with the same parameters; this is crucial for publications and audits.</li>
+                    <li>Performance: command-line tools are typically lighter and can be parallelized more easily in HPC or cloud environments.</li>
+                </ul>
+            </li>
+
+            <li><strong>Basic exercises to build confidence</strong>
+                <ul>
+                    <li>List all files larger than 1GB in a directory and sort by size (use find, -size, and sort).</li>
+                    <li>Count sequence records in a FASTA/FASTQ without decompressing large gz files using zcat and grep/wc.</li>
+                    <li>Write a one-line pipeline to extract sequence IDs from a FASTQ and produce a unique list.</li>
+                </ul>
+            </li>
+
+            <li><strong>File formats and quick inspection tips</strong>
+                <ul>
+                    <li>FASTQ: four-line per read format. Validate with fastqc but quick checks via head -n 8 and grep '^@' are useful.</li>
+                    <li>FASTA: header lines start with '>' and sequences follow; use grep -n '^>' to count records.</li>
+                    <li>SAM/BAM: human-readable SAM for debugging; BAM is compressed binary — use samtools view and samtools flagstat for quick stats.</li>
+                </ul>
+            </li>
+
+            <li><strong>Environment & package management</strong>
+                <ul>
+                    <li>Use conda (Miniconda/Anaconda) to manage bioinformatics packages and avoid conflicts; create environments per project.</li>
+                    <li>Understand PATH ordering and how sourcing environment activation scripts affects which tool is used.</li>
+                </ul>
+            </li>
+
+            <li><strong>Best practices</strong>
+                <ul>
+                    <li>Keep raw data immutable: copy raw reads into a project directory and never overwrite originals — use checksums (md5sum) to verify integrity.</li>
+                    <li>Use clear, consistent naming conventions for sample files and directories to simplify batching and parsing by scripts.</li>
+                    <li>Log commands (script headers, date, git commit hash) so analyses are traceable.</li>
+                </ul>
+            </li>
+
+            <li><strong>Common pitfalls and troubleshooting</strong>
+                <ul>
+                    <li>Permissions errors when moving files to shared filesystems — learn to inspect and change ownership properly instead of using root indiscriminately.</li>
+                    <li>Disk space — check df -h and du -sh; large FASTQ and intermediate files often fill /tmp or home directories unexpectedly.</li>
+                    <li>Memory and CPU understanding — know when a tool is CPU-bound vs memory-bound to request appropriate resources on HPC.</li>
+                </ul>
+            </li>
+
+            <li><strong>Next steps & resources</strong>
+                <ul>
+                    <li>Practice: set up a small dataset and run through QC, read counting and simple alignment exercises.</li>
+                    <li>Recommended reading: simple Linux CLI tutorials, Bioinformatics-specific shell scripting guides, and conda documentation.</li>
+                    <li>Community: join forums (Biostars, SeqAnswers), GitHub repos of popular tools, and mailing lists for updated best practices.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 2 -->
+    <section>
+        <h2>Lecture 2: Bash Basic Commands for Bioinformatics | Bioinformatics Data Analysis Ep. 2</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/QBdZ-KvCwQ0" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes (for those who prefer to read)</h3>
+        <ul>
+            <li><strong>Why learn Bash for bioinformatics</strong>
+                <ul>
+                    <li>Bash is the default shell on many Linux systems and is ubiquitous in pipelines; it provides control over the file system and the orchestration of tools.</li>
+                    <li>It allows you to automate repetitive tasks, chain tools, and build reproducible workflows without heavy overhead.</li>
+                </ul>
+            </li>
+
+            <li><strong>Foundational Bash commands and idioms</strong>
+                <ul>
+                    <li>Navigation and listing: cd, pwd, ls - use flags like -lh for human-readable sizes and -t to sort by time.</li>
+                    <li>File ops: cp, mv, rm, mkdir -p for creating nested directories safely.</li>
+                    <li>Viewing data: cat, less, head, tail — combine with grep to filter content and with awk for column extraction.</li>
+                    <li>Searching: find for file discovery, grep/egrep for pattern matching; learn common regex shortcuts (., ^, $, *, +).</li>
+                    <li>Compression tools: gzip, gunzip, bgzip for indexed gzip files, zcat for streaming compressed files into pipelines.</li>
+                </ul>
+            </li>
+
+            <li><strong>Pipelines and text processing</strong>
+                <ul>
+                    <li>Pipes (|) enable you to chain small tools (e.g., zcat reads.fastq.gz | grep -n '^@' | wc -l).</li>
+                    <li>awk: column-oriented data processing — extract columns, transform fields, and perform quick arithmetic on counts.</li>
+                    <li>sed: stream editor for in-place substitutions, header editing and simple format fixes.</li>
+                </ul>
+            </li>
+
+            <li><strong>Batch processing using loops</strong>
+                <ul>
+                    <li>for loops: iterate over sample files and apply the same set of commands (alignment, trimming, qc) to each sample.</li>
+                    <li>while/read loops: useful when reading a table of sample IDs and paths from a file (e.g., while read id path; do ...; done &lt; samples.txt).</li>
+                    <li>Parallel execution: xargs -P and GNU parallel for running jobs concurrently — caution with I/O and memory use.</li>
+                </ul>
+            </li>
+
+            <li><strong>Variables and parameterization</strong>
+                <ul>
+                    <li>Declare variables for paths and parameters (e.g., THREADS=8; REF=hg38.fa) to make scripts reusable and easier to maintain.</li>
+                    <li>Use "$@" and "$#" for handling script arguments; write helpful usage messages when arguments are missing.</li>
+                </ul>
+            </li>
+
+            <li><strong>Functions and modular scripts</strong>
+                <ul>
+                    <li>Define functions within bash scripts to encapsulate repeated steps (e.g., run_qc(){ ... }).</li>
+                    <li>Source common utility scripts across projects to avoid duplication and centralize commonly used helper functions.</li>
+                </ul>
+            </li>
+
+            <li><strong>Robust scripting practices</strong>
+                <ul>
+                    <li>Use set -euo pipefail at the script header to fail fast on errors, treat unset variables as errors, and detect pipeline failures.</li>
+                    <li>Log start/stop times and commands executed so results are traceable; redirect stdout/stderr to log files for later debugging.</li>
+                    <li>Exit codes: check $? and structure scripts to return meaningful exit statuses for automated schedulers.</li>
+                </ul>
+            </li>
+
+            <li><strong>Handling large files efficiently</strong>
+                <ul>
+                    <li>Prefer streaming data through pipelines rather than creating many intermediate files to conserve disk and I/O.</li>
+                    <li>Use tools capable of working with compressed files (many bioinformatics utilities accept gzipped input) and use indexed formats (bgzip + tabix) when possible.</li>
+                </ul>
+            </li>
+
+            <li><strong>Practical one-liners and recipes</strong>
+                <ul>
+                    <li>Count sequencing reads in FASTQ: zcat sample.fastq.gz | echo $((`wc -l`/4)).</li>
+                    <li>Extract headers from FASTA: grep '^>' seqs.fasta | sed 's/^>//' | sort | uniq.</li>
+                    <li>Rename files in bulk: for f in *.fastq.gz; do mv "$f" "${f/sample/newprefix}_$f"; done — always test with echo first!</li>
+                </ul>
+            </li>
+
+            <li><strong>Exercises</strong>
+                <ul>
+                    <li>Write a script that takes a directory of FASTQ.gz files and outputs per-sample read counts and a combined CSV summary.</li>
+                    <li>Create a pipeline that trims reads with trimmomatic, aligns with bwa, and produces sorted, indexed BAM files — parameterize threads and file paths.</li>
+                </ul>
+            </li>
+
+            <li><strong>Troubleshooting tips</strong>
+                <ul>
+                    <li>Always run scripts on a small test dataset first to ensure correct logic and to save time debugging with large datasets.</li>
+                    <li>Check for hidden control characters or CRLF line endings (dos2unix) when scripts behave oddly on remote servers.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 3 -->
+    <section>
+        <h2>Lecture 3: Bioinformatics Tools Installation in Linux | Bioinformatics Data Analysis Ep. 3</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/jX5zS3uvlkQ" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes (for those who prefer to read)</h3>
+        <ul>
+            <li><strong>Overview: tool installation strategies</strong>
+                <ul>
+                    <li>System package managers: apt, yum — good for OS-level dependencies but often have older bioinformatics packages.</li>
+                    <li>Conda (bioconda channel): the de facto standard for many bioinformatics tools; handles dependencies and environments cleanly.</li>
+                    <li>Containers: Docker (development) and Singularity/Apptainer (HPC-friendly) for reproducible, isolated environments with fixed tool versions.</li>
+                    <li>From-source building: use when specific compilation flags or bleeding-edge versions are needed — track dependencies and use prefix install to a user directory.</li>
+                </ul>
+            </li>
+
+            <li><strong>Conda best practices</strong>
+                <ul>
+                    <li>Create project-specific environments: conda create -n project_env python=3.9; activate with conda activate project_env.</li>
+                    <li>Use pinned versions in environment.yml to ensure reproducibility; export with conda env export --no-builds &gt; environment.yml.</li>
+                    <li>Use channels priority: conda config --add channels defaults; conda config --add channels conda-forge; conda config --add channels bioconda.</li>
+                </ul>
+            </li>
+
+            <li><strong>Containers for reproducibility</strong>
+                <ul>
+                    <li>Docker images are easy for local development; Singularity is recommended for clusters lacking Docker support.</li>
+                    <li>Use Dockerfiles or pull community images from BioContainers to standardize environments; always verify image provenance.</li>
+                    <li>Embed pipelines inside containers so users only need a container runtime to reproduce results.</li>
+                </ul>
+            </li>
+
+            <li><strong>Installation examples</strong>
+                <ul>
+                    <li>Install bwa with conda: conda install -c bioconda bwa — then verify with bwa index --help.</li>
+                    <li>Install samtools: conda install -c bioconda samtools; check version and run samtools quick checks on BAM files.</li>
+                    <li>When installing from source: read the README, satisfy dependencies via apt or conda, run ./configure --prefix=$HOME/.local && make && make install where appropriate.</li>
+                </ul>
+            </li>
+
+            <li><strong>Managing conflicting dependencies</strong>
+                <ul>
+                    <li>Isolate tools into separate conda environments to avoid conflicts; use small wrapper scripts to activate the correct environment before running a tool.</li>
+                    <li>Use containers when version conflicts are frequent or when delivering tools to collaborators with different OS setups.</li>
+                </ul>
+            </li>
+
+            <li><strong>Installing on clusters and HPC</strong>
+                <ul>
+                    <li>Prefer containers or module systems (Lmod/Environment Modules) provided by HPC admins; modules let users load specific versions without altering global environment.</li>
+                    <li>When using conda on HPC, avoid letting conda modify shell startup files; use explicit activation in job scripts.</li>
+                </ul>
+            </li>
+
+            <li><strong>Security and permissions</strong>
+                <ul>
+                    <li>Avoid running pip/conda with sudo — prefer user-level installations to reduce system risk and allow reproducibility.</li>
+                    <li>Review third-party binaries and containers before running them; prefer community vetting and well-known repositories.</li>
+                </ul>
+            </li>
+
+            <li><strong>Testing installations</strong>
+                <ul>
+                    <li>Run small example datasets included with tools to validate that installation works and outputs match expected results.</li>
+                    <li>Check versions and run basic commands (e.g., bwa mem --version) and simple pipelines to ensure dependencies are satisfied.</li>
+                </ul>
+            </li>
+
+            <li><strong>Documentation and version control</strong>
+                <ul>
+                    <li>Document environment.yml, Dockerfile, Singularity definition, or installation notes in your project's repository so others can reproduce your environment.</li>
+                    <li>Tag git commits that produced certain pipeline versions to make it easy to match code to environments.</li>
+                </ul>
+            </li>
+
+            <li><strong>Common pitfalls</strong>
+                <ul>
+                    <li>Mixing conda-installed libraries and system libraries can cause runtime errors; isolate when possible.</li>
+                    <li>Large conda environments can become slow; keep environments minimal and export pinned dependencies for reproducibility.</li>
+                </ul>
+            </li>
+
+            <li><strong>Exercises</strong>
+                <ul>
+                    <li>Create a conda environment with bwa, samtools, and bedtools, then run a simple alignment and produce a sorted BAM.</li>
+                    <li>Build a lightweight Dockerfile for a pipeline and run it locally; inspect container sizes and reduce unnecessary dependencies.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 4 -->
+    <section>
+        <h2>Lecture 4: How to Use Linux on Windows (WSL) for Bioinformatics | Bioinformatics Data Analysis Ep. 4</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/mcQiUCW9AU8" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes (for those who prefer to read)</h3>
+        <ul>
+            <li><strong>What WSL is and why it's helpful</strong>
+                <ul>
+                    <li>Windows Subsystem for Linux (WSL) allows Windows users to run a Linux environment natively without a VM — great for development and testing bioinformatics tools locally.</li>
+                    <li>WSL2 runs a lightweight VM with better filesystem performance and full Linux kernel support; recommended for heavier bioinformatics workloads on Windows.</li>
+                </ul>
+            </li>
+
+            <li><strong>Setting up WSL for bioinformatics</strong>
+                <ul>
+                    <li>Enable WSL from Windows features and install a distribution (Ubuntu recommended) via the Microsoft Store or wsl --install commands.</li>
+                    <li>Install Miniconda within WSL and configure it for the Linux environment; avoid mixing Windows Python/conda with WSL's to prevent path and permission issues.</li>
+                </ul>
+            </li>
+
+            <li><strong>Filesystem considerations</strong>
+                <ul>
+                    <li>Store large datasets within the WSL filesystem (e.g., /home) rather than on the Windows-mounted drives (/mnt/c) for performance, particularly with WSL2.</li>
+                    <li>Use wsl --shutdown and proper backups — always keep copies of critical data on Windows or networked storage.</li>
+                </ul>
+            </li>
+
+            <li><strong>Working with GUIs and editors</strong>
+                <ul>
+                    <li>Use VSCode Remote - WSL extension for editing files inside the WSL distro while using VSCode on Windows; avoids cross-OS file locking issues.</li>
+                    <li>Some GUI Linux apps can be run via WSLg — useful for viewing plots or small GUIs, but rely primarily on command-line tools for heavy processing.</li>
+                </ul>
+            </li>
+
+            <li><strong>Running pipelines and containers</strong>
+                <ul>
+                    <li>Docker Desktop can integrate with WSL2 or use Docker in WSL with the Docker Engine; for HPC-level workloads, prefer cloud or remote clusters.</li>
+                    <li>Install Singularity/Apptainer within WSL only if needed and supported; container runtimes vary in Windows support.</li>
+                </ul>
+            </li>
+
+            <li><strong>Networking and resource limits</strong>
+                <ul>
+                    <li>Adjust WSL resource allocation (memory, CPU) via .wslconfig for heavier jobs to ensure tools have enough resources.</li>
+                    <li>Be mindful of available disk space; large sequencing datasets can quickly consume local storage — consider networked or external storage for big data.</li>
+                </ul>
+            </li>
+
+            <li><strong>Portability and sharing</strong>
+                <ul>
+                    <li>Develop pipelines in WSL locally and then deploy to clusters or cloud by packaging environments (conda envs, containers) to preserve reproducibility.</li>
+                    <li>Keep scripts portable by avoiding Windows-specific paths; use relative paths and environment variables.</li>
+                </ul>
+            </li>
+
+            <li><strong>Troubleshooting WSL common issues</strong>
+                <ul>
+                    <li>Performance slowdowns when accessing Windows files — move large files into WSL filesystem and use Windows for storage of non-performance-critical data.</li>
+                    <li>Permission errors when sharing files between Windows and WSL — ensure correct user/group ownership and use 644/755 semantics as needed.</li>
+                </ul>
+            </li>
+
+            <li><strong>Exercises</strong>
+                <ul>
+                    <li>Install WSL2 and Miniconda, create a conda environment, and run a small alignment pipeline entirely inside WSL.</li>
+                    <li>Use VSCode Remote—WSL to edit and debug a pipeline script that runs in WSL.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 5 -->
+    <section>
+        <h2>Lecture 5: BLAST Search Using Linux | Bioinformatics Data Analysis Ep. 5</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/TZFoY5V7_nI" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes (for those who prefer to read)</h3>
+        <ul>
+            <li><strong>Introduction to BLAST and typical use-cases</strong>
+                <ul>
+                    <li>BLAST (Basic Local Alignment Search Tool) searches biological sequence databases for regions of similarity and is essential for annotation, confirming identity, and homology inference.</li>
+                    <li>Main flavors: blastn (nucleotide-nucleotide), blastp (protein-protein), blastx (translated query vs protein DB), tblastn (protein query vs translated DB), and tblastx.</li>
+                </ul>
+            </li>
+
+            <li><strong>Installing BLAST+ and databases</strong>
+                <ul>
+                    <li>Install BLAST+ using conda (bioconda) or from NCBI binaries; verify with blastn -version.</li>
+                    <li>Download databases (nt, nr, refseq) via update_blastdb.pl or use smaller targeted databases (e.g., bacterial_refseq) to save space.</li>
+                    <li>Use makeblastdb to format local FASTA files into searchable BLAST DBs for custom references.</li>
+                </ul>
+            </li>
+
+            <li><strong>Running BLAST locally: key options</strong>
+                <ul>
+                    <li>-query: path to query FASTA, -db: database name, -outfmt: choose output formats (0 default, 6 tabular for parsing, 5 XML for structured tools).</li>
+                    <li>-evalue: set significance threshold; a common default is 1e-5, but this depends on search sensitivity and database size.</li>
+                    <li>-max_target_seqs and -num_threads: limit hits returned and parallelize search.</li>
+                </ul>
+            </li>
+
+            <li><strong>Parsing and integrating BLAST output</strong>
+                <ul>
+                    <li>Use outfmt 6 (tabular) for easy parsing with awk/python/pandas; columns: qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore.</li>
+                    <li>Implement hit filtering logic: minimum percent identity, minimum alignment length or coverage, and consider using bitscore/evalue for ranking.</li>
+                </ul>
+            </li>
+
+            <li><strong>Annotation workflows and custom BLAST databases</strong>
+                <ul>
+                    <li>For functional annotation build a protein or nucleotide reference FASTA from curated sources and run blastx/blastp against it, then map hits to functional terms.</li>
+                    <li>Annotate best hits and propagate metadata like gene names, EC numbers, and taxonomic information using mapping tables.</li>
+                </ul>
+            </li>
+
+            <li><strong>Practical tips for large scale BLAST</strong>
+                <ul>
+                    <li>Split queries (e.g., by sample) and run parallel BLAST jobs to distribute load; combine results afterward.</li>
+                    <li>For thousands of queries, consider DIAMOND for protein searches due to its speed while retaining BLAST-like output formats.</li>
+                </ul>
+            </li>
+
+            <li><strong>Interpreting results and caveats</strong>
+                <ul>
+                    <li>High identity and coverage typically indicate orthology, but consider evolutionary context and domain architecture — short high-identity matches could be conserved domains rather than full-length homology.</li>
+                    <li>Be cautious with low-complexity regions and use masking (dust, seg) when appropriate to avoid spurious hits.</li>
+                </ul>
+            </li>
+
+            <li><strong>Exercises</strong>
+                <ul>
+                    <li>Make a small protein database from a set of annotated proteins and run blastp for a query set; parse out top hits and build a CSV report showing best hit, pident, coverage, and evalue.</li>
+                    <li>Compare runtime and sensitivity between BLAST+ and DIAMOND for the same query dataset.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 6 -->
+    <section>
+        <h2>Lecture 6: NCBI E-Utilities on Bash | Access NCBI from Command Line | Bioinformatics Ep. 6</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/IfNPaJ19fpo" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes (for those who prefer to read)</h3>
+        <ul>
+            <li><strong>What are NCBI E-utilities and why use them</strong>
+                <ul>
+                    <li>NCBI E-utilities are a set of RESTful APIs that let you query NCBI databases and download sequences, metadata, and search results programmatically from the command line.</li>
+                    <li>They are essential for automating retrieval of reference sequences, fetching metadata for a large list of accessions, and integrating public data into pipelines.</li>
+                </ul>
+            </li>
+
+            <li><strong>Common E-utilities and their roles</strong>
+                <ul>
+                    <li>esearch: search a database and return matching ids.</li>
+                    <li>efetch: retrieve full records (e.g., FASTA, GenBank) for specific ids.</li>
+                    <li>esummary: fetch metadata summaries for a list of ids.</li>
+                    <li>elink: find linked records across NCBI databases (e.g., protein linked to nucleotide).</li>
+                </ul>
+            </li>
+
+            <li><strong>Typical command-line workflows</strong>
+                <ul>
+                    <li>Find all accessions matching a term with esearch, pipe to efetch to download sequence in FASTA: esearch -db nucleotide -query "txid562[Organism]" | efetch -format fasta &gt; ecoli.fa</li>
+                    <li>Batch queries: loop over a list of accession IDs to efetch sequences or metadata in parallel (use xargs or GNU parallel carefully to respect NCBI rate limits).</li>
+                </ul>
+            </li>
+
+            <li><strong>Handling rate limits and API etiquette</strong>
+                <ul>
+                    <li>NCBI requests that you post contact email via &amp;email=youremail@example.com and respect request frequency; use an API key for higher rate limits.</li>
+                    <li>Throttle requests (sleep between calls) and use EFetch with larger batches when possible to reduce number of calls.</li>
+                </ul>
+            </li>
+
+            <li><strong>Practical parsing tips</strong>
+                <ul>
+                    <li>Use XML-parsing tools like xmllint, xmlstarlet, or small Python scripts with ElementTree to extract fields from esummary/efetch outputs.</li>
+                    <li>When fetching FASTA, ensure headers are parsed properly and map accession to any metadata fields you need (species, gene name, taxid).</li>
+                </ul>
+            </li>
+
+            <li><strong>Use cases</strong>
+                <ul>
+                    <li>Automated updating of local reference databases by periodic esearch + efetch pipelines.</li>
+                    <li>Bulk retrieval of sequences and corresponding BioSample metadata for large-scale comparative analyses.</li>
+                </ul>
+            </li>
+
+            <li><strong>Exercises</strong>
+                <ul>
+                    <li>Write a script that takes a list of gene names, uses esearch to find relevant RefSeq accessions, and downloads corresponding FASTA files with efetch, producing a summary CSV of accession-to-gene-to-species.</li>
+                    <li>Use elink to find proteins encoded by a list of nucleotide accessions and then retrieve protein sequences.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 7 -->
+    <section>
+        <h2>Lecture 7: Phylogenetic Analysis on Bash | Tree Building from Terminal | Bioinformatics Ep. 7</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/nGgVPqArG8c" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes (for those who prefer to read)</h3>
+        <ul>
+            <li><strong>Overview of phylogenetic analysis steps</strong>
+                <ul>
+                    <li>Sequence retrieval and curation &rarr; multiple sequence alignment (MSA) &rarr; model selection &rarr; tree inference &rarr; tree evaluation and visualization.</li>
+                    <li>Typical command-line tools: MAFFT/Clustal/Others for MSA; IQ-TREE, RAxML, FastTree for tree inference; ModelTest/IQ-TREE built-in model finder for substitution model selection.</li>
+                </ul>
+            </li>
+
+            <li><strong>Preparing sequences</strong>
+                <ul>
+                    <li>Trim non-homologous regions, remove low-quality or partial sequences, and standardize names (no spaces) — automate with awk/sed to clean FASTA headers.</li>
+                    <li>Ensure alignment columns are appropriate and consider codon-based alignments for protein-coding genes where needed.</li>
+                </ul>
+            </li>
+
+            <li><strong>Multiple sequence alignment (MSA)</strong>
+                <ul>
+                    <li>Use MAFFT for speed and accuracy in many cases: mafft --auto input.fa &gt; aligned.fa.</li>
+                    <li>Inspect alignments with tools like AliView, or generate quick stats with grep/wc and sequence length distributions to detect suspicious sequences.</li>
+                </ul>
+            </li>
+
+            <li><strong>Model selection & tree inference</strong>
+                <ul>
+                    <li>IQ-TREE can automatically test substitution models and infer ML trees with bootstrap support in one command: iqtree -s aligned.fa -m MFP -bb 1000 -nt AUTO.</li>
+                    <li>FastTree is very fast and useful for very large datasets but may trade some accuracy for speed.</li>
+                </ul>
+            </li>
+
+            <li><strong>Bootstrap and support values</strong>
+                <ul>
+                    <li>Use non-parametric bootstrap (-bb or -b options) and consider ultrafast bootstrap approximations (UFBoot) when running many replicates.</li>
+                    <li>Beware of over-interpreting low-support clades; consider additional markers or longer alignments to resolve weakly supported branches.</li>
+                </ul>
+            </li>
+
+            <li><strong>Rooting and tree interpretation</strong>
+                <ul>
+                    <li>Root trees with an outgroup when appropriate; midpoint rooting is a fallback but interpret carefully.</li>
+                    <li>Use branch lengths and topology to draw evolutionary inferences, but never infer adaptation without supporting analyses.</li>
+                </ul>
+            </li>
+
+            <li><strong>Visualizing and annotating trees</strong>
+                <ul>
+                    <li>Command-line tools can produce Newick trees; visualize with iTOL, FigTree, or ETE Toolkit for publication-quality figures.</li>
+                    <li>Annotate trees with metadata (host, sampling date, location) to visualize patterns of host-association or temporal signal.</li>
+                </ul>
+            </li>
+
+            <li><strong>Exercises</strong>
+                <ul>
+                    <li>Retrieve homologous sequences for a gene, align with MAFFT, infer a tree with IQ-TREE, and upload to iTOL for annotation.</li>
+                    <li>Compare tree topologies when using nucleotide vs protein alignments for the same gene set and interpret differences.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 8 -->
+    <section>
+        <h2>Lecture 8: Sequence Alignment using Bash | Bioinformatics Ep. 8 | Align DNA & Protein from Terminal</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/4Y8EaIF-XLs" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes (for those who prefer to read)</h3>
+        <ul>
+            <li><strong>Alignment types and when to use them</strong>
+                <ul>
+                    <li>Local vs global alignment: local for finding conserved regions (BLAST, Smith-Waterman), global for full-length alignments (Needleman-Wunsch) — choose according to biological question.</li>
+                    <li>Pairwise vs multiple sequence alignment: pairwise for small comparisons (primer checks), MSA when comparing homologs across many species or samples.</li>
+                </ul>
+            </li>
+
+            <li><strong>Common command-line alignment tools</strong>
+                <ul>
+                    <li>MAFFT, Clustal Omega for multiple sequence alignment; MUSCLE remains popular for medium-sized data.</li>
+                    <li>Needle/Water from EMBOSS for exact pairwise global/local alignments when fine control is needed.</li>
+                    <li>BWA and Bowtie for short-read mapping to references; minimap2 for long-read mapping; samtools for processing alignment files.</li>
+                </ul>
+            </li>
+
+            <li><strong>Practical mapping pipelines</strong>
+                <ul>
+                    <li>Index the reference (bwa index ref.fa), align reads (bwa mem ref.fa reads_R1.fastq.gz reads_R2.fastq.gz), pipe to samtools view and sort to produce a sorted BAM in a streaming fashion.</li>
+                    <li>Mark duplicates with samtools markdup or Picard MarkDuplicates and index final BAM for downstream analysis.</li>
+                </ul>
+            </li>
+
+            <li><strong>Alignment quality metrics</strong>
+                <ul>
+                    <li>Collect mapping statistics: samtools flagstat and samtools stats give quick overviews of mapped/unmapped rates and error profiles.</li>
+                    <li>Visualize alignments with IGV for inspection of variants, coverage, and potential mapping artifacts.</li>
+                </ul>
+            </li>
+
+            <li><strong>Troubleshooting mapping problems</strong>
+                <ul>
+                    <li>Low mapping rate: confirm reference is correct species/strain, check read quality and adapter contamination, consider more permissive aligner settings or alternate references.</li>
+                    <li>High duplication rates: may indicate PCR artifacts or low library complexity — adjust sequencing or library prep if possible.</li>
+                </ul>
+            </li>
+
+            <li><strong>Downstream considerations</strong>
+                <ul>
+                    <li>For variant calling, ensure good pre-processing: sort, mark duplicates, base recalibration (if pipeline requires), and index BAMs.</li>
+                    <li>For RNA-seq, consider using splice-aware aligners (STAR, HISAT2) and appropriate counting tools (featureCounts, htseq-count).</li>
+                </ul>
+            </li>
+
+            <li><strong>Exercises</strong>
+                <ul>
+                    <li>Map a small paired-end dataset to a bacterial reference using bwa, generate sorted/marked BAM, and report read mapping statistics.</li>
+                    <li>Align protein sequences from several species with MAFFT and inspect conserved motifs and variable regions; consider trimming ends before phylogenetic analysis.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+</body>
+</html>

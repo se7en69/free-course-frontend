@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Master Biopython for Bioinformatics - Course Lectures</title>
+</head>
+<body>
+
+    <h1>Master Biopython for Bioinformatics</h1>
+
+    <!-- Lecture 1 -->
+    <section>
+        <h2>Lecture 1: Biopython Introduction | Bioinformatics with Python | Ep. 1</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/-dxKqcK6RuU" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes</h3>
+        <ul>
+            <li><strong>What is Biopython?</strong>
+                <ul>
+                    <li>Biopython is an open-source collection of Python tools for computational biology and bioinformatics. It provides ready-made functionality for sequence handling, file format parsing, accessing online resources, running common analyses and manipulating biological data structures.</li>
+                    <li>It is designed to make common bioinformatics tasks simple and scriptable, enabling reproducible workflows and rapid prototyping of analyses.</li>
+                    <li>Key advantages: active community, many contributed modules, integration with Python ecosystem (NumPy, pandas, matplotlib), and ease of learning for those familiar with Python.</li>
+                </ul>
+            </li>
+
+            <li><strong>Core modules and objects</strong>
+                <ul>
+                    <li>Seq and MutableSeq: represent sequences and provide utility methods (complement, reverse_complement, transcribe, translate).</li>
+                    <li>SeqRecord: combines sequence + metadata (id, name, description, annotations, letter_annotations) — useful when handling multiple sequences with labels.</li>
+                    <li>Bio.SeqIO: unified input/output for common formats (FASTA, FASTQ, GenBank, etc.) — allows reading/writing sequences as Python iterators.</li>
+                    <li>Bio.AlignIO: handling alignments in formats such as CLUSTAL, Stockholm, and handling multiple sequence alignment objects.</li>
+                </ul>
+            </li>
+
+            <li><strong>Common workflows enabled by Biopython</strong>
+                <ul>
+                    <li>Parsing and converting between sequence file formats quickly (FASTA ⇄ GenBank ⇄ FASTQ), enabling downstream tools to receive the correct input.</li>
+                    <li>Programmatic access to BLAST and other command-line tools; parsing BLAST XML/Tabular results for downstream filtering.</li>
+                    <li>Fetching sequences and metadata from online resources (NCBI Entrez) for bulk retrieval and automated database building.</li>
+                </ul>
+            </li>
+
+            <li><strong>Practical examples to internalize concepts</strong>
+                <ul>
+                    <li>Read a FASTA file and compute GC content per sequence using SeqIO; write a CSV summary with sequence id, length, and GC%.</li>
+                    <li>Translate a set of CDS nucleotide sequences into protein sequences and detect premature stop codons or frame shifts via translation tables.</li>
+                    <li>Fetch gene records from NCBI using Entrez.esearch and Entrez.efetch to assemble a local FASTA of orthologs for phylogenetic analysis.</li>
+                </ul>
+            </li>
+
+            <li><strong>Best practices when coding with Biopython</strong>
+                <ul>
+                    <li>Work with iterators (for record in SeqIO.parse(...)) to handle large files without loading everything into memory.</li>
+                    <li>Attach meaningful metadata to SeqRecord.annotations and SeqRecord.letter_annotations so downstream steps can consume it.</li>
+                    <li>Combine Biopython with pandas for tabular summaries and NumPy for numeric operations to take advantage of both ecosystems.</li>
+                </ul>
+            </li>
+
+            <li><strong>Common pitfalls and troubleshooting</strong>
+                <ul>
+                    <li>Beware of inconsistent FASTA headers — use canonical parsing to extract IDs and store the rest as description or annotations.</li>
+                    <li>Translation issues: ensure sequences are in-frame and free of ambiguous characters; handle non-standard nucleotides gracefully.</li>
+                    <li>Network fetching: respect NCBI rate limits (add email, use api_key if available) and implement retry/backoff for robustness.</li>
+                </ul>
+            </li>
+
+            <li><strong>Exercises</strong>
+                <ul>
+                    <li>Write a script that reads a multi-FASTA, calculates sequence length and GC-content, and writes results as CSV.</li>
+                    <li>Use SeqIO to convert a GenBank file into separate FASTA files for each CDS, translating and saving proteins.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 2 -->
+    <section>
+        <h2>Lecture 2: Top Python Libraries for Bioinformatics Data Analysis | Bioinformatics Ep. 2</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/OkErkmSfBEs" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes</h3>
+        <ul>
+            <li><strong>Python ecosystem for bioinformatics — an overview</strong>
+                <ul>
+                    <li>Biopython: sequence/structure I/O and basic analysis (covered in Lecture 1).</li>
+                    <li>pandas: powerful tabular data manipulation and IO — ideal for sample sheets, variant annotation tables, and summary statistics.</li>
+                    <li>NumPy & SciPy: numerical computing for algorithmic needs (matrix operations, linear algebra, statistics).</li>
+                    <li>matplotlib & seaborn: plotting libraries for publication-ready figures and exploratory data analysis.</li>
+                    <li>scikit-learn: classical machine-learning algorithms (classification, clustering, dimensionality reduction) applied to omics-level features.</li>
+                </ul>
+            </li>
+
+            <li><strong>Specialized libraries for genomics and sequencing</strong>
+                <ul>
+                    <li>pysam: Python bindings for samtools — read/write/query BAM/SAM/CRAM files efficiently.</li>
+                    <li>pyVCF / cyvcf2: parsing VCFs for variant-centric analyses; cyvcf2 provides speed for large VCFs.</li>
+                    <li>pybedtools: wrapper around BEDTools for interval operations in Python, enabling intersections, merges, and region manipulations.</li>
+                    <li>scikit-bio: sequence and phylogenetics utilities; helpful for distance calculations and population analyses.</li>
+                </ul>
+            </li>
+
+            <li><strong>Structural biology and proteomics</strong>
+                <ul>
+                    <li>Bio.PDB (in Biopython): parse and manipulate PDB files for structural analysis, coordinate extraction and secondary structure parsing.</li>
+                    <li>mdtraj/MDAnalysis: analyze molecular dynamics trajectories for detailed protein motion studies.</li>
+                </ul>
+            </li>
+
+            <li><strong>Data science tooling and reproducibility</strong>
+                <ul>
+                    <li>jupyter / jupyterlab: interactive notebooks for exploratory analyses, tutorials and reproducible workflows.</li>
+                    <li>snakemake / Nextflow (Python-friendly pipelines): orchestrate reproducible pipelines that integrate Python scripts and external tools.</li>
+                    <li>conda and pipenv: environment management to ensure dependencies are reproducible across machines.</li>
+                </ul>
+            </li>
+
+            <li><strong>How to choose libraries</strong>
+                <ul>
+                    <li>Prefer well-maintained, widely used libraries with active communities and good documentation.</li>
+                    <li>Use lightweight bindings (cyvcf2, pysam) when performance matters on large biological files.</li>
+                    <li>Combine libraries: e.g., parse BAM with pysam, extract features to pandas DataFrame and then run scikit-learn models.</li>
+                </ul>
+            </li>
+
+            <li><strong>Practical exercises</strong>
+                <ul>
+                    <li>Load a VCF with cyvcf2, compute allele frequency per variant, and summarize results in pandas (histogram, top variants by AF).</li>
+                    <li>Use pybedtools to find overlaps between peaks (BED) and gene annotations (GTF/GFF) and output a CSV count table per gene.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 3 -->
+    <section>
+        <h2>Lecture 3: Bioinformatics File Formats Explained | FASTA, FASTQ, GFF, VCF & More | Ep. 3</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/YtDF2VYkysI" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes</h3>
+        <ul>
+            <li><strong>FASTA</strong>
+                <ul>
+                    <li>Simple sequence format: header line starting with '>' followed by sequence lines. Used for reference genomes, transcripts, proteins.</li>
+                    <li>Best practices: use unique IDs, avoid spaces (or parse carefully), include descriptive information in the description field if needed.</li>
+                </ul>
+            </li>
+
+            <li><strong>FASTQ</strong>
+                <ul>
+                    <li>Four-line per read format: header (@), sequence, plus-line (+), and quality string. Commonly gzipped (.fastq.gz) for storage efficiency.</li>
+                    <li>Quality encodings: historically different encodings (Sanger, Illumina); modern tools expect standard Sanger (Phred+33) but always validate.</li>
+                </ul>
+            </li>
+
+            <li><strong>GFF/GTF</strong>
+                <ul>
+                    <li>Annotation formats describing genomic features (genes, exons, CDS). GFF3 and GTF/GFF2 are common — fields include seqid, source, type, start, end, strand, attributes.</li>
+                    <li>Use standard attributes (ID, Parent, gene_id, transcript_id) for downstream compatibility with tools like featureCounts, htseq-count.</li>
+                </ul>
+            </li>
+
+            <li><strong>BED</strong>
+                <ul>
+                    <li>Simple interval format (0-based start, 1-based end) used for lightweight region operations. Widely used with BEDTools for intersections and set operations.</li>
+                </ul>
+            </li>
+
+            <li><strong>VCF</strong>
+                <ul>
+                    <li>Variant Call Format: stores SNVs, indels and structural variants along with metadata in headers and per-sample genotype fields. Columns: CHROM, POS, ID, REF, ALT, QUAL, FILTER, INFO, FORMAT, and sample columns.</li>
+                    <li>Indexing: use tabix (bgzip + tabix) for fast random access by genomic region.</li>
+                </ul>
+            </li>
+
+            <li><strong>SAM/BAM/CRAM</strong>
+                <ul>
+                    <li>SAM: text alignment format; BAM: compressed binary equivalent; CRAM: more space-efficient compressed format. Use pysam for Python access.</li>
+                </ul>
+            </li>
+
+            <li><strong>Other formats</strong>
+                <ul>
+                    <li>GTF: variant of GFF used commonly for gene/transcript annotations in RNA-seq.</li>
+                    <li>BEDGRAPH/WIG: coverage and signal formats for genome browsers.</li>
+                </ul>
+            </li>
+
+            <li><strong>Practical tips</strong>
+                <ul>
+                    <li>Always check format version (e.g., GFF3 vs GTF) and header requirements before piping between tools.</li>
+                    <li>For large files, prefer streaming with gzip/bgzip to avoid high disk usage and to support random access where supported.</li>
+                </ul>
+            </li>
+
+            <li><strong>Exercises</strong>
+                <ul>
+                    <li>Parse a mixed folder of FASTA/FASTQ/GFF files, detect formats programmatically using Biopython and custom heuristics, and produce a summary report listing record counts and basic statistics.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 4 -->
+    <section>
+        <h2>Lecture 4: Setup Coding Environment for Biopython | Install Python, VS Code & Jupyter | Ep. 4</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/eVBU_rfMGmI" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes</h3>
+        <ul>
+            <li><strong>Python installation choices</strong>
+                <ul>
+                    <li>Prefer Miniconda/Anaconda for bioinformatics to manage packages and create isolated environments per project.</li>
+                    <li>System Python is sometimes okay for quick scripts, but avoid polluting system site-packages on shared machines.</li>
+                </ul>
+            </li>
+
+            <li><strong>Setting up virtual environments</strong>
+                <ul>
+                    <li>Use conda create -n biopy_env python=3.10 and then conda install -c conda-forge -c bioconda biopython pysam pandas matplotlib jupyterlab.</li>
+                    <li>Capture environment via conda env export > environment.yml for reproducibility and sharing.</li>
+                </ul>
+            </li>
+
+            <li><strong>Editor and interactive tools</strong>
+                <ul>
+                    <li>Visual Studio Code: install Python extension, configure interpreter to conda env, and use integrated terminal for running scripts.</li>
+                    <li>JupyterLab: interactive notebooks for data exploration, stepwise analysis and combining narrative with code and plots.</li>
+                </ul>
+            </li>
+
+            <li><strong>Version control and project structure</strong>
+                <ul>
+                    <li>Use git to version control code. Keep raw data out of git; use a descriptive README and environment.yml to make the project reproducible.</li>
+                    <li>Suggested folder layout: data/, notebooks/, scripts/, results/, envs/ (or environment.yml) and docs/.</li>
+                </ul>
+            </li>
+
+            <li><strong>Testing and linting</strong>
+                <ul>
+                    <li>Add basic tests for utility functions using pytest; use flake8 or pylint to keep code consistent and readable.</li>
+                </ul>
+            </li>
+
+            <li><strong>Continuous integration</strong>
+                <ul>
+                    <li>For larger projects, use CI (GitHub Actions, GitLab CI) to run tests and validate that packages install in a clean environment.</li>
+                </ul>
+            </li>
+
+            <li><strong>Exercises</strong>
+                <ul>
+                    <li>Set up the conda environment, launch JupyterLab, and run a notebook that loads Biopython and plots base composition of an example FASTA.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 5 -->
+    <section>
+        <h2>Lecture 5: Sequence Analysis with Biopython | DNA, RNA & Protein | Bioinformatics Ep. 5</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/R1jL5ntUvZo" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes</h3>
+        <ul>
+            <li><strong>Sequence manipulation basics</strong>
+                <ul>
+                    <li>Use Seq objects to compute complement, reverse complement, GC content, and simple motif searches.</li>
+                    <li>SeqRecord allows attaching metadata (id, description) to sequences for organized downstream processing.</li>
+                </ul>
+            </li>
+
+            <li><strong>Translation and codon tables</strong>
+                <ul>
+                    <li>Biopython supports translation with different codon tables (bacterial, mitochondrial, etc.). Always check which table is appropriate for your organism.</li>
+                    <li>Detect frameshifts or premature stops by scanning translated sequences and checking for internal '*' characters.</li>
+                </ul>
+            </li>
+
+            <li><strong>Pattern matching and motif searches</strong>
+                <ul>
+                    <li>Search sequences using Python regex or Seq methods; use Biopython's motif module or integrate with MEME outputs for advanced motif discovery.</li>
+                </ul>
+            </li>
+
+            <li><strong>Quality handling for reads</strong>
+                <ul>
+                    <li>Parse FASTQ with SeqIO, access letter_annotations['phred_quality'] to filter reads by quality and to implement custom trimming rules.</li>
+                </ul>
+            </li>
+
+            <li><strong>Practical pipelines</strong>
+                <ul>
+                    <li>Example: Read FASTQ → filter by mean quality → collapse duplicates → write a deduplicated FASTA for downstream assembly or mapping.</li>
+                </ul>
+            </li>
+
+            <li><strong>Exercises</strong>
+                <ul>
+                    <li>Write a script that reads a FASTQ and outputs a report: total reads, average length, mean quality distribution and top 10 most frequent sequences.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 6 -->
+    <section>
+        <h2>Lecture 6: Genomics Analysis with Python | Process GFF, BED, VCF & FASTA | Bioinformatics Ep. 6</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/bIb6J1RW3TE" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes</h3>
+        <ul>
+            <li><strong>Reading and manipulating annotations</strong>
+                <ul>
+                    <li>Parse GFF/GTF using libraries (Bcbio-gff or custom parsers) to extract feature coordinates, then convert to BED for interval arithmetic with pybedtools.</li>
+                    <li>Normalize coordinates and ensure consistent chrom naming (chr1 vs 1) to avoid mismatches between files.</li>
+                </ul>
+            </li>
+
+            <li><strong>Working with variants</strong>
+                <ul>
+                    <li>Use cyvcf2 or pysam.VariantFile to iterate variants, compute allele frequencies, annotate with external databases and filter based on quality and depth.</li>
+                    <li>Example tasks: filter VCF by DP > 10 and QUAL > 30, extract heterozygous variants per sample and annotate with gene overlap from BED/GFF.</li>
+                </ul>
+            </li>
+
+            <li><strong>Interval operations and intersection</strong>
+                <ul>
+                    <li>pybedtools makes it easy to find overlaps between features (e.g., peaks vs promoters), compute coverage, and perform set operations (subtract, merge).</li>
+                </ul>
+            </li>
+
+            <li><strong>Creating reproducible variant annotation pipelines</strong>
+                <ul>
+                    <li>Design a pipeline: VCF input → normalize (vt or bcftools) → annotate with ANNOVAR/Variant Effect Predictor or custom gene overlaps → produce annotated CSV for downstream analysis.</li>
+                </ul>
+            </li>
+
+            <li><strong>Exercises</strong>
+                <ul>
+                    <li>Take a VCF and annotate each variant with nearest gene using pybedtools and a GFF; produce summary tables per gene listing variant counts and predicted consequences.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 7 -->
+    <section>
+        <h2>Lecture 7: Phylogenetics using Python | Build & Visualize Evolutionary Trees | Bioinformatics Ep. 7</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/pFsERpMyLTE" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes</h3>
+        <ul>
+            <li><strong>Workflow overview</strong>
+                <ul>
+                    <li>Sequence retrieval → multiple sequence alignment (MAFFT/Clustal called from Python) → tree inference (IQ-TREE, RAxML wrappers) → visualization (ETE Toolkit, matplotlib or plotly).</li>
+                </ul>
+            </li>
+
+            <li><strong>Using scikit-bio and ete3</strong>
+                <ul>
+                    <li>scikit-bio offers methods for distances and tree objects; ete3 provides visualization and tree manipulation utilities for annotating clades with metadata.</li>
+                </ul>
+            </li>
+
+            <li><strong>Practical tips</strong>
+                <ul>
+                    <li>Automate alignment trimming (trimAl) if necessary, ensure sequences are homologous and comparable, and choose substitution models appropriate for the data.</li>
+                </ul>
+            </li>
+
+            <li><strong>Exercises</strong>
+                <ul>
+                    <li>Fetch homologs for a gene family using Entrez, align with MAFFT via subprocess or Bio.AlignIO, run IQ-TREE to infer a tree, and visualize with ete3.annotate metadata.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 8 -->
+    <section>
+        <h2>Lecture 8: Proteomics Analysis using Python | Functional Annotation & Protein Data | Bioinformatics Ep. 8</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/KUvvYfnOPmY" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes</h3>
+        <ul>
+            <li><strong>Protein sequence handling and annotation</strong>
+                <ul>
+                    <li>Use Biopython Seq and SeqRecord for proteins; map peptides to proteins and build annotation tables linking peptides to accession and functional terms.</li>
+                    <li>Integrate results from BLAST/DIAMOND to assign putative functions and map to GO terms or KEGG pathways for enrichment analysis.</li>
+                </ul>
+            </li>
+
+            <li><strong>Mass spec result parsing</strong>
+                <ul>
+                    <li>Parse common outputs (CSV, mzIdentML) and aggregate spectral counts or intensity measures into protein-level quantifications for downstream differential analysis.</li>
+                </ul>
+            </li>
+
+            <li><strong>Functional enrichment</strong>
+                <ul>
+                    <li>Use Python libraries or REST APIs to perform GO/KEGG enrichment from lists of significant proteins, then visualize enriched terms with barplots or dotplots in matplotlib.</li>
+                </ul>
+            </li>
+
+            <li><strong>Exercises</strong>
+                <ul>
+                    <li>Given a table of peptide-spectrum matches, aggregate to protein-level counts, normalize across samples, and run a simple differential abundance test using statsmodels or SciPy.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 9 -->
+    <section>
+        <h2>Lecture 9: Machine Learning in Bioinformatics using Python | Classification, Clustering & More | Ep. 9</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/QvjLJA-qpYQ" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes</h3>
+        <ul>
+            <li><strong>Supervised learning applications</strong>
+                <ul>
+                    <li>Use scikit-learn for classification (random forests, SVM, logistic regression) to predict phenotypes or disease states from genomic features or expression profiles.</li>
+                    <li>Key steps: feature selection, cross-validation, hyperparameter tuning (GridSearchCV), and careful evaluation with ROC/AUC and confusion matrices.</li>
+                </ul>
+            </li>
+
+            <li><strong>Unsupervised learning</strong>
+                <ul>
+                    <li>Clustering (k-means, hierarchical, DBSCAN) to discover subgroups in expression data or population structure; dimensionality reduction (PCA, t-SNE, UMAP) for visualization and feature reduction.</li>
+                </ul>
+            </li>
+
+            <li><strong>Deep learning and modern approaches</strong>
+                <ul>
+                    <li>Use TensorFlow/Keras or PyTorch for sequence-based models (CNNs/RNNs/transformers) when large labeled datasets are available (e.g., regulatory element prediction).</li>
+                    <li>Careful data splitting and avoiding data leakage are critical — use sample-level splits, not fragment-level splits that could share information across train/test.</li>
+                </ul>
+            </li>
+
+            <li><strong>Interpretability and reproducibility</strong>
+                <ul>
+                    <li>Feature importance (permutation importance, SHAP) helps interpret model decisions in a biological context; always report reproducible environments and random seeds.</li>
+                </ul>
+            </li>
+
+            <li><strong>Exercises</strong>
+                <ul>
+                    <li>Using a public gene expression dataset, train a random forest classifier to distinguish case/control samples, report cross-validated accuracy, and list top predictive genes with feature importances.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+</body>
+</html>

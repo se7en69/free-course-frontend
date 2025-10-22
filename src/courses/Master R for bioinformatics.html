@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Master R for Bioinformatics - Course Lectures</title>
+</head>
+<body>
+
+    <h1>Master R for Bioinformatics</h1>
+
+    <!-- Lecture 1 -->
+    <section>
+        <h2>Lecture 1: Introduction to R for Bioinformatics | Basics and Applications | Bioinformatics Ep. 1</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/1rwRHMmVAc0" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes (detailed for readers)</h3>
+        <ul>
+            <li><strong>Why R for bioinformatics?</strong>
+                <ul>
+                    <li>R is a statistical programming language with decades of development in data analysis, visualization, and statistical modeling—ideal for handling biological data such as gene expression, variant tables, and experimental metadata.</li>
+                    <li>Rich ecosystem: Bioconductor provides hundreds of domain-specific packages (DESeq2, edgeR, GenomicRanges, SummarizedExperiment) built for genomic workflows and maintained by the community.</li>
+                    <li>Reproducible research: R integrates with RMarkdown and knitr to produce dynamic reports combining code, results and narrative—critically important for reproducible bioinformatics analyses.</li>
+                </ul>
+            </li>
+
+            <li><strong>R language basics (overview)</strong>
+                <ul>
+                    <li>Data structures: vectors, matrices, lists, data frames, and S4 objects (used heavily in Bioconductor).</li>
+                    <li>Indexing: 1-based indexing in R (unlike 0-based in many other languages); learn to subset using [ , ], $, and [[ ]].</li>
+                    <li>Functions and piping: write reusable functions and use the pipe operator (%>%) from magrittr/dplyr for readable chained operations.</li>
+                </ul>
+            </li>
+
+            <li><strong>Core tools for bioinformatics work in R</strong>
+                <ul>
+                    <li>dplyr/tidyr for tidy data manipulation; readr for fast tabular I/O; data.table for very large tables when performance matters.</li>
+                    <li>Bioconductor packages for genomics: GenomicRanges for interval arithmetic, SummarizedExperiment for structured experiment data, and AnnotationDbi for ID mapping and annotation.</li>
+                    <li>Visualization: base R plotting, ggplot2 for grammar-of-graphics based plots, and ComplexHeatmap for publication-quality heatmaps common in -omics.</li>
+                </ul>
+            </li>
+
+            <li><strong>Working with biological tables</strong>
+                <ul>
+                    <li>Common tasks: read counts matrices, sample metadata (phenotype), and gene annotation—store them in consistent data frames or SummarizedExperiment objects for downstream tools.</li>
+                    <li>Sanity checks: check row and column names, sample order consistency, NA handling, duplicate IDs, and simple exploratory plots (boxplots, PCA) before running statistical tests.</li>
+                </ul>
+            </li>
+
+            <li><strong>Best practices</strong>
+                <ul>
+                    <li>Keep raw data separate from processed results; use scripts or RMarkdown to document every transformation step.</li>
+                    <li>Version control your scripts (git) and export session information (sessionInfo()) to record package versions for reproducibility.</li>
+                </ul>
+            </li>
+
+            <li><strong>Starter exercises</strong>
+                <ul>
+                    <li>Load a simple gene expression CSV, compute basic summary statistics per sample and per gene, visualize distributions, and save a cleaned table.</li>
+                    <li>Create a short RMarkdown report that describes the dataset, shows a histogram of sample counts and PCA of samples, and knit it to HTML.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 2 -->
+    <section>
+        <h2>Lecture 2: Install R and RStudio for Bioinformatics | Step-by-Step Guide | Ep. 2</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/v9_Ab2zSND4" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes</h3>
+        <ul>
+            <li><strong>Choosing R and RStudio versions</strong>
+                <ul>
+                    <li>Install the latest stable release of R from CRAN for compatibility with most packages; for production pipelines consider reproducibility via pinned package versions.</li>
+                    <li>RStudio Desktop provides an IDE with console, script editor, environment pane, and integrated viewer—greatly improves productivity.</li>
+                </ul>
+            </li>
+
+            <li><strong>Installation steps (Windows, macOS, Linux)</strong>
+                <ul>
+                    <li>Windows: download R installer from CRAN, run installer; download RStudio installer and run it. Optionally add R to PATH.</li>
+                    <li>macOS: install R from CRAN pkg, then RStudio dmg. For Apple Silicon, choose ARM builds or use Rosetta carefully for compatibility.</li>
+                    <li>Linux: use distro package manager for R (apt/yum) or install from CRAN repository; install RStudio .deb/.rpm or use community builds. On servers, use R in terminal and RStudio Server if needed.</li>
+                </ul>
+            </li>
+
+            <li><strong>Configuring RStudio for bioinformatics</strong>
+                <ul>
+                    <li>Set CRAN mirror, configure package library paths, increase memory limits if necessary, and set default working directory for projects.</li>
+                    <li>Enable RMarkdown and knitr packages for reproducible reports; configure the integrated terminal to use preferred shell (bash).</li>
+                </ul>
+            </li>
+
+            <li><strong>Managing multiple R versions and package libraries</strong>
+                <ul>
+                    <li>Use renv for project-local package libraries and reproducibility; renv snapshot/restore captures exact package versions per project.</li>
+                    <li>On shared systems, prefer user-level libraries to avoid permission issues and keep environments isolated per project.</li>
+                </ul>
+            </li>
+
+            <li><strong>Testing your installation</strong>
+                <ul>
+                    <li>Run basic commands (install.packages('BiocManager'); BiocManager::valid()) and load Bioconductor packages to ensure everything works.</li>
+                    <li>Test an example workflow: install DESeq2 via BiocManager::install("DESeq2"), load it and run the example dataset to confirm successful setup.</li>
+                </ul>
+            </li>
+
+            <li><strong>Troubleshooting</strong>
+                <ul>
+                    <li>Compilation errors on Linux often indicate missing system libraries; install development headers (libxml2-dev, libcurl4-openssl-dev, libssl-dev) as needed.</li>
+                    <li>On macOS, Xcode command line tools may be necessary for package compilation; on Windows, use Rtools to build packages from source.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 3 -->
+    <section>
+        <h2>Lecture 3: Installing Packages in RStudio | Bioinformatics Essentials | Ep. 3</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/kbKxdovZGL4" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes</h3>
+        <ul>
+            <li><strong>CRAN vs Bioconductor vs GitHub</strong>
+                <ul>
+                    <li>CRAN hosts general-purpose R packages. Use install.packages('pkg') for CRAN packages.</li>
+                    <li>Bioconductor specializes in bioinformatics packages (DESeq2, edgeR, GenomicRanges). Install using BiocManager::install('pkg').</li>
+                    <li>GitHub is used for development versions; use devtools::install_github('username/repo') or remotes::install_github()</li>
+                </ul>
+            </li>
+
+            <li><strong>Using BiocManager</strong>
+                <ul>
+                    <li>Install BiocManager once and use it to install and manage Bioconductor packages and their dependencies reliably: BiocManager::install('DESeq2').</li>
+                    <li>Use BiocManager::valid() to check package consistency and fix version mismatches.</li>
+                </ul>
+            </li>
+
+            <li><strong>renv for project reproducibility</strong>
+                <ul>
+                    <li>Initialize renv::init() in a project to create an isolated project library; use renv::snapshot() to capture package versions and renv::restore() to reinstall them elsewhere.</li>
+                </ul>
+            </li>
+
+            <li><strong>Installing from source and troubleshooting compilation</strong>
+                <ul>
+                    <li>Some packages require system dependencies (e.g., zlib, libxml2, libssl). Check package README or configure system libraries before installing.</li>
+                    <li>For binary convenience on Windows/macOS prefer binary builds from CRAN/Bioconductor to avoid compiling locally.</li>
+                </ul>
+            </li>
+
+            <li><strong>Managing package versions and conflicts</strong>
+                <ul>
+                    <li>Keep package versions documented in DESCRIPTION or renv.lock; avoid global installs when working on multiple projects to prevent version clashes.</li>
+                </ul>
+            </li>
+
+            <li><strong>Good practices</strong>
+                <ul>
+                    <li>Prefer explicit library() calls in scripts and RMarkdown to load required packages; check for missing packages at the script start and provide informative messages.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 4 -->
+    <section>
+        <h2>Lecture 4: Introduction to DESeq2 in R | RNA-Seq Differential Expression Analysis | Ep. 4</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/xd1q0iiTXmE" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes</h3>
+        <ul>
+            <li><strong>What is DESeq2 and when to use it?</strong>
+                <ul>
+                    <li>DESeq2 is a Bioconductor package for differential expression analysis of count data (RNA-Seq). It models counts using negative binomial GLMs, accounting for dispersion and library size differences.</li>
+                    <li>Use DESeq2 when you have raw or unnormalized counts (e.g., from featureCounts or htseq-count) and want to compare conditions, adjust for covariates, or perform multi-factor designs.</li>
+                </ul>
+            </li>
+
+            <li><strong>Data requirements and input format</strong>
+                <ul>
+                    <li>Input: an integer counts matrix (genes × samples) and a sample metadata table (colData) with condition and other covariates. Store in DESeqDataSet (DESeqDataSetFromMatrix()).</li>
+                    <li>Do not supply normalized counts directly; DESeq2 calculates size factors internally for robust normalization.</li>
+                </ul>
+            </li>
+
+            <li><strong>Typical DESeq2 workflow</strong>
+                <ul>
+                    <li>Create DESeqDataSet, run DESeq() to estimate size factors and dispersions and fit models, obtain results() for contrasts of interest.</li>
+                    <li>Shrink log2 fold changes (lfcShrink()) to get more stable estimates for visualization and ranking, especially for genes with low counts.</li>
+                </ul>
+            </li>
+
+            <li><strong>Model design and covariates</strong>
+                <ul>
+                    <li>Design formula (~ condition + batch) allows adjusting for confounders. Proper experimental design and blocking are critical for valid DE results.</li>
+                    <li>Use likelihood ratio tests (LRT) for comparing nested models and Wald tests for specific contrasts; choose based on hypotheses.</li>
+                </ul>
+            </li>
+
+            <li><strong>Filtering and independant filtering</strong>
+                <ul>
+                    <li>DESeq2 applies independent filtering to improve power by removing very low-count genes; additional pre-filtering (e.g., rowSums(counts) >= N) can reduce runtime but be conservative.</li>
+                </ul>
+            </li>
+
+            <li><strong>Diagnostics</strong>
+                <ul>
+                    <li>Inspect PCA of variance-stabilized transformed counts (vst() or rlog()) for batch effects and sample relationships. Check dispersion estimates and MA-plots for odd patterns.</li>
+                </ul>
+            </li>
+
+            <li><strong>Multiple testing and interpretation</strong>
+                <ul>
+                    <li>Use adjusted p-values (Benjamini-Hochberg) to control false discovery rate; report fold change thresholds with adjusted p-value cutoffs for biologically meaningful hits.</li>
+                </ul>
+            </li>
+
+            <li><strong>Practical tips</strong>
+                <ul>
+                    <li>Always record the exact DESeq2 version and session info; save DESeqDataSet objects and result tables for reproducibility and downstream enrichment analyses.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 5 -->
+    <section>
+        <h2>Lecture 5: DESeq2 RNA-Seq Analysis Step-by-Step in R | Practical Tutorial | Ep. 5</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/4TEDcjWEoz0" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes</h3>
+        <ul>
+            <li><strong>Step 0: Prepare data</strong>
+                <ul>
+                    <li>Obtain raw count matrix and sample metadata. Ensure gene identifiers match annotation sources for downstream enrichment.</li>
+                    <li>Check for duplicates, missing samples, and sample name consistency between count matrix and metadata.</li>
+                </ul>
+            </li>
+
+            <li><strong>Step 1: Create DESeqDataSet</strong>
+                <ul>
+                    <li>dds <- DESeqDataSetFromMatrix(countData = counts, colData = coldata, design = ~ condition)</li>
+                    <li>Prefilter low-count genes optionally (e.g., keep genes with rowSums(counts) >= 10).</li>
+                </ul>
+            </li>
+
+            <li><strong>Step 2: Run DESeq and obtain results</strong>
+                <ul>
+                    <li>dds <- DESeq(dds); res <- results(dds, contrast = c("condition","treated","control"))</li>
+                    <li>Use lfcShrink() for stabilized log fold changes for visualization and ranking.</li>
+                </ul>
+            </li>
+
+            <li><strong>Step 3: Diagnostic plots</strong>
+                <ul>
+                    <li>plotMA(res) to visualize log fold changes vs mean expression; plotPCA on vst-transformed counts to view sample separation.</li>
+                    <li>Inspect dispersion estimates with plotDispEsts(dds).</li>
+                </ul>
+            </li>
+
+            <li><strong>Step 4: Export and downstream analysis</strong>
+                <ul>
+                    <li>Export significant gene lists (padj < 0.05, |log2FoldChange| >= 1) to CSV; perform GO/KEGG enrichment and pathway analysis on hits.</li>
+                    <li>Prepare ranked lists for GSEA if needed, using metric = sign(log2FC) * -log10(pvalue) or similar robust ranking strategies.</li>
+                </ul>
+            </li>
+
+            <li><strong>Quality control & reproducibility</strong>
+                <ul>
+                    <li>Save dds and result objects via saveRDS() and include sessionInfo() in reports. Use RMarkdown to combine code and figures into shareable reports.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 6 -->
+    <section>
+        <h2>Lecture 6: scRNA-Seq Analysis in R – Introduction & Theory | Single-Cell RNA-Seq Explained | Ep. 6</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/xTuM3pYA14s" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes</h3>
+        <ul>
+            <li><strong>What makes single-cell RNA-seq different?</strong>
+                <ul>
+                    <li>Single-cell data is high-dimensional and sparse (many zeros), with additional technical noise (dropouts) and cell-to-cell variability compared to bulk RNA-seq.</li>
+                    <li>Analyses focus on cell-level QC, normalization, dimensionality reduction, clustering, marker discovery, trajectory inference and integrative analyses.</li>
+                </ul>
+            </li>
+
+            <li><strong>Key concepts and vocabulary</strong>
+                <ul>
+                    <li>UMIs (unique molecular identifiers) reduce PCR bias and enable accurate molecule counting—UMI-based pipelines differ from full-length protocols.</li>
+                    <li>Batch effect handling and integration are central: biological variation must be separated from technical differences across batches or platforms.</li>
+                </ul>
+            </li>
+
+            <li><strong>Typical scRNA-seq pipeline stages</strong>
+                <ul>
+                    <li>Preprocessing: demultiplexing, barcode/UMI handling, alignment or pseudoalignment, and generation of a count matrix (cells × genes).</li>
+                    <li>Quality control: filter cells by library size, number of detected genes, mitochondrial gene fraction, and filter low-quality genes.</li>
+                    <li>Normalization and scaling: methods like log-normalization, scran pool-based normalization, or SCTransform (Seurat) to stabilize variance across genes.</li>
+                    <li>Dimensionality reduction: PCA, then non-linear methods like t-SNE and UMAP for visualization.</li>
+                    <li>Clustering and marker identification: shared nearest neighbor (SNN) graphs and tests for differentially expressed markers per cluster.</li>
+                </ul>
+            </li>
+
+            <li><strong>Statistical challenges</strong>
+                <ul>
+                    <li>Zero inflation and dropout require careful interpretation of differential expression; choose methods developed for scRNA-seq (MAST, edgeR adapted workflows, Seurat’s in-built methods).</li>
+                </ul>
+            </li>
+
+            <li><strong>Exercises & conceptual tasks</strong>
+                <ul>
+                    <li>Explore a small scRNA-seq dataset: perform filtering, normalization, PCA, UMAP and clustering; identify top markers for each cluster and interpret their biological meaning.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 7 -->
+    <section>
+        <h2>Lecture 7: scRNA-Seq Analysis in R with Seurat | Full Hands-On Tutorial | Ep. 7</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/KRaVMMNQJ30" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes</h3>
+        <ul>
+            <li><strong>Seurat overview and object structure</strong>
+                <ul>
+                    <li>Seurat is a comprehensive R toolkit for single-cell genomics; central object is a SeuratObject that holds raw counts, normalized data, dimensionality reductions, and metadata.</li>
+                </ul>
+            </li>
+
+            <li><strong>Typical Seurat workflow (practical steps)</strong>
+                <ul>
+                    <li>Create Seurat object: seurat_obj <- CreateSeuratObject(counts = counts, meta.data = metadata)</li>
+                    <li>QC filtering: subset based on nFeature_RNA, nCount_RNA, percent.mt. Visualize thresholds with violin or scatter plots.</li>
+                    <li>Normalization: NormalizeData() or SCTransform() depending on preference; find variable features with FindVariableFeatures().</li>
+                    <li>Dimensionality reduction: ScaleData(); RunPCA(); RunUMAP()/RunTSNE().</li>
+                    <li>Clustering: FindNeighbors(); FindClusters() with resolution tuning. Identify markers with FindAllMarkers().</li>
+                </ul>
+            </li>
+
+            <li><strong>Integration and batch correction</strong>
+                <ul>
+                    <li>Use integration anchors (FindIntegrationAnchors and IntegrateData) or Harmony/Seurat wrappers to align datasets across batches or modalities.</li>
+                </ul>
+            </li>
+
+            <li><strong>Downstream analyses</strong>
+                <ul>
+                    <li>Pseudotime/trajectory: use Monocle, Slingshot, or Seurat integrations for trajectory inference; label transfer and cell type annotation via reference datasets.</li>
+                </ul>
+            </li>
+
+            <li><strong>Visualization and reporting</strong>
+                <ul>
+                    <li>Use DimPlot for UMAP/t-SNE, VlnPlot for feature distributions, and DotPlot/FeaturePlot for marker expression; export plots and include in RMarkdown reports.</li>
+                </ul>
+            </li>
+
+            <li><strong>Exercises</strong>
+                <ul>
+                    <li>Perform a full Seurat pipeline on a public dataset: preprocessing, clustering, marker discovery, and annotate clusters using canonical markers or label transfer.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 8 -->
+    <section>
+        <h2>Lecture 8: Convert Gene IDs to Gene Symbols in R | Annotation Tutorial | Ep. 8</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/g6vy3DinY3Q" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes</h3>
+        <ul>
+            <li><strong>Why gene ID conversion matters</strong>
+                <ul>
+                    <li>Different tools and databases use different identifiers (Ensembl IDs, Entrez IDs, RefSeq IDs, gene symbols). Consistent IDs are required for merging datasets and functional annotation.</li>
+                </ul>
+            </li>
+
+            <li><strong>Popular annotation resources in R</strong>
+                <ul>
+                    <li>AnnotationDbi and org.*.eg.db packages (e.g., org.Hs.eg.db) for mapping Entrez IDs to symbols and other annotations.</li>
+                    <li>biomaRt (Ensembl) for flexible, up-to-date mapping across many species and attributes.</li>
+                    <li>AnnotationHub and AnnotationForge for access to curated annotation resources.</li>
+                </ul>
+            </li>
+
+            <li><strong>Examples of conversion</strong>
+                <ul>
+                    <li>Using biomaRt: use getBM(attributes = c('ensembl_gene_id','hgnc_symbol','entrezgene_id'), filters = 'ensembl_gene_id', values = my_ids, mart = ensembl)</li>
+                    <li>Using AnnotationDbi: mapped <- mapIds(org.Hs.eg.db, keys = my_ids, column = 'SYMBOL', keytype = 'ENSEMBL', multiVals = 'first')</li>
+                </ul>
+            </li>
+
+            <li><strong>Handling ambiguous mappings</strong>
+                <ul>
+                    <li>Some IDs map to multiple symbols or vice versa—decide on a strategy: keep first match, collapse duplicates, or mark ambiguous mappings for manual curation.</li>
+                </ul>
+            </li>
+
+            <li><strong>Batch annotation workflows</strong>
+                <ul>
+                    <li>Build a mapping table once and cache it for reuse to avoid repeated remote calls; use biomaRt with caching or store mapping as RDS for projects.</li>
+                </ul>
+            </li>
+
+            <li><strong>Exercises</strong>
+                <ul>
+                    <li>Take a list of Ensembl gene IDs from a differential expression result and map them to HGNC symbols using biomaRt, then produce a table with gene symbol, log2FoldChange and adjusted p-value.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Lecture 9 -->
+    <section>
+        <h2>Lecture 9: Data Visualization with ggplot2 in R | Bioinformatics Plots | Ep. 9</h2>
+        <div>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/Ha7rfoQwQjE" allowfullscreen></iframe>
+        </div>
+        <h3>Comprehensive Readable Notes</h3>
+        <ul>
+            <li><strong>Why ggplot2 for bioinformatics</strong>
+                <ul>
+                    <li>ggplot2 uses a grammar of graphics enabling consistent, declarative plotting—very powerful for complex multi-panel figures required in publications and presentations.</li>
+                </ul>
+            </li>
+
+            <li><strong>Basic components of a ggplot</strong>
+                <ul>
+                    <li>Data, aesthetic mappings (aes), and geometric objects (geom_point, geom_line, geom_bar). Layers and themes allow customization and consistent styling across plots.</li>
+                </ul>
+            </li>
+
+            <li><strong>Common bioinformatics visualizations</strong>
+                <ul>
+                    <li>MA-plots and volcano plots for differential expression; use geom_point with labeling for top genes.</li>
+                    <li>Heatmaps: while ComplexHeatmap is specialized, ggplot2 can be used for tidy heatmaps via geom_tile using melted data frames.</li>
+                    <li>PCA and dimension reduction plots: ggplot2 combined with ggrepel for labeling and stat_ellipse for grouping.</li>
+                </ul>
+            </li>
+
+            <li><strong>Customization and publication-ready figures</strong>
+                <ul>
+                    <li>Theme customization (theme_minimal, theme_classic) and scale adjustments (scale_color_manual, scale_fill_gradient) produce consistent, readable figures.</li>
+                    <li>Facetting (facet_wrap, facet_grid) helps present replicate comparisons or multiple genes across panels.</li>
+                </ul>
+            </li>
+
+            <li><strong>Reproducibility and automation</strong>
+                <ul>
+                    <li>Encapsulate plotting code into functions that accept data and parameters to produce consistent figures across datasets and projects.</li>
+                    <li>Use RMarkdown to produce figures inline and export SVG/PDF for vector-quality images in publications.</li>
+                </ul>
+            </li>
+
+            <li><strong>Exercises</strong>
+                <ul>
+                    <li>Using DESeq2 results, create: an MA-plot highlighting significant genes, a volcano plot with labeled top hits, and a PCA plot of VST-transformed data colored by condition and with sample labels.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+</body>
+</html>

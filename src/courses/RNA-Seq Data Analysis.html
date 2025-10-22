@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Command Line NGS RNA-Seq Data Analysis: Gene Expression Analysis</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9fafb;
+      color: #111827;
+      line-height: 1.7;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #2563eb, #1e3a8a);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+    h2 {
+      color: #1e3a8a;
+      border-left: 5px solid #2563eb;
+      padding-left: 10px;
+      margin-top: 2rem;
+    }
+    iframe {
+      width: 100%;
+      height: 400px;
+      border-radius: 12px;
+      margin-top: 1rem;
+    }
+    p {
+      margin-top: 0.5rem;
+      background: #f1f5f9;
+      padding: 1rem;
+      border-left: 3px solid #2563eb;
+      border-radius: 10px;
+    }
+    ul {
+      background: #f8fafc;
+      border-left: 3px solid #1e3a8a;
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+    }
+    li {
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Command Line NGS RNA-Seq Data Analysis: Gene Expression Analysis</h1>
+  <p>Comprehensive Video Lectures with In-Depth Readable Notes</p>
+</header>
+
+<div class="container">
+  
+  <h2>Ep. 1 — Introduction to Transcriptomics | RNA-Seq Expression Analysis using NGS</h2>
+  <iframe src="https://www.youtube.com/embed/FCMWcsI7veA" allowfullscreen></iframe>
+  <p>
+    This lecture introduces the concept of transcriptomics — the complete set of RNA transcripts produced by the genome under specific conditions. 
+    RNA-Seq (RNA sequencing) is the most powerful method to study gene expression quantitatively and qualitatively. 
+  </p>
+  <ul>
+    <li>Understand how gene expression levels differ across tissues or conditions.</li>
+    <li>Learn the difference between transcriptomics, genomics, and proteomics.</li>
+    <li>Get a full overview of the RNA-Seq workflow: raw reads → preprocessing → alignment → quantification → differential expression analysis.</li>
+    <li>See how NGS platforms like Illumina generate reads for transcriptomic studies.</li>
+  </ul>
+
+  <h2>Ep. 2 — RNA-Seq Data Analysis in R | Gene Expression Workflow Explained</h2>
+  <iframe src="https://www.youtube.com/embed/ek7fx4AJouM" allowfullscreen></iframe>
+  <p>
+    In this session, we focus on the *bioinformatics logic* behind RNA-Seq data analysis in R. You’ll explore the principles of normalization and statistical testing to identify significantly differentially expressed genes.
+  </p>
+  <ul>
+    <li>Introduction to key R packages: <b>DESeq2</b>, <b>edgeR</b>, and <b>limma</b>.</li>
+    <li>Understanding count matrices and how normalization removes sequencing bias.</li>
+    <li>How to visualize data using PCA plots, heatmaps, and volcano plots.</li>
+    <li>Discussion of biological replicates and experimental design for RNA-Seq.</li>
+  </ul>
+
+  <h2>Ep. 3 — Download FASTQ Files from NCBI SRA | RNA-Seq Data Retrieval Step-by-Step</h2>
+  <iframe src="https://www.youtube.com/embed/AFy5JrffrFc" allowfullscreen></iframe>
+  <p>
+    Learn to retrieve public RNA-Seq datasets from the <b>NCBI Sequence Read Archive (SRA)</b> using the command line. 
+    Understanding this step allows you to replicate published studies or analyze real-world data.
+  </p>
+  <ul>
+    <li>Install and use the <code>sra-tools</code> package (fastq-dump or prefetch).</li>
+    <li>Download FASTQ files for a given BioProject, BioSample, or SRA accession.</li>
+    <li>Understand single-end vs paired-end reads and file naming conventions.</li>
+    <li>Best practices for organizing raw data for large-scale analyses.</li>
+  </ul>
+
+  <h2>Ep. 4 — FASTQ Quality Check using FastQC | RNA-Seq Data Preprocessing</h2>
+  <iframe src="https://www.youtube.com/embed/XRKJxiEMblE" allowfullscreen></iframe>
+  <p>
+    Before alignment, it’s critical to assess read quality. <b>FastQC</b> provides visual reports on read quality across sequencing cycles, GC content, adapter contamination, and more.
+  </p>
+  <ul>
+    <li>Install and run FastQC on command line for single or batch datasets.</li>
+    <li>Interpret FastQC reports and identify low-quality reads or adapter contamination.</li>
+    <li>Decide trimming thresholds based on FastQC results.</li>
+    <li>Automate QC checks in multi-sample pipelines.</li>
+  </ul>
+
+  <h2>Ep. 5 — Trimming FASTQ Reads | RNA-Seq Preprocessing with Trimmomatic & fastp</h2>
+  <iframe src="https://www.youtube.com/embed/Wf6TRFiLrpw" allowfullscreen></iframe>
+  <p>
+    Poor-quality bases and adapter sequences can bias downstream analysis. This lecture covers two powerful tools — <b>Trimmomatic</b> and <b>fastp</b> — for read trimming and filtering.
+  </p>
+  <ul>
+    <li>Understand parameters like LEADING, TRAILING, SLIDINGWINDOW, and MINLEN.</li>
+    <li>Perform both adapter trimming and quality filtering in one step.</li>
+    <li>Generate before-and-after FastQC reports to confirm data improvement.</li>
+    <li>Compare fastp’s integrated quality reports with FastQC outputs.</li>
+  </ul>
+
+  <h2>Ep. 6 — RNA-Seq Read Alignment using Bowtie2 | Align FASTQ to Genome</h2>
+  <iframe src="https://www.youtube.com/embed/D4HPBwNj37w" allowfullscreen></iframe>
+  <p>
+    The alignment step maps trimmed reads to the reference genome using <b>Bowtie2</b>. 
+    Understanding alignment strategies ensures accurate mapping and reliable gene expression counts.
+  </p>
+  <ul>
+    <li>Build genome index files with <code>bowtie2-build</code>.</li>
+    <li>Run paired-end and single-end alignments using command-line options.</li>
+    <li>Interpret alignment statistics such as mapping rate, mismatch, and multi-mapping reads.</li>
+    <li>Learn how SAM files store alignment details in a human-readable format.</li>
+  </ul>
+
+  <h2>Ep. 7 — Convert SAM to BAM | Understand Alignment File Formats (SAM, BAM)</h2>
+  <iframe src="https://www.youtube.com/embed/k-aknXeZ1fY" allowfullscreen></iframe>
+  <p>
+    SAM (text-based) and BAM (binary) formats are central to NGS analysis. 
+    Here, we use <b>SAMtools</b> to convert, sort, and index alignment files for efficient downstream processing.
+  </p>
+  <ul>
+    <li>Convert SAM → BAM: <code>samtools view -Sb</code>.</li>
+    <li>Sort BAM files to improve feature counting efficiency.</li>
+    <li>Create index files (.bai) to enable random access in visualization tools.</li>
+    <li>Explore SAM header and alignment fields in detail (FLAG, MAPQ, RNAME).</li>
+  </ul>
+
+  <h2>Ep. 8 — Extract RNA Expression Counts | featureCounts & HTSeq | RNA-Seq Pipeline</h2>
+  <iframe src="https://www.youtube.com/embed/DDfTd6D17so" allowfullscreen></iframe>
+  <p>
+    Quantifying the number of reads mapped to each gene is the foundation of differential expression analysis. 
+    This session teaches how to generate a count matrix using <b>featureCounts</b> and <b>HTSeq-count</b>.
+  </p>
+  <ul>
+    <li>Use gene annotation files (GTF/GFF) to map aligned reads to genes.</li>
+    <li>Generate raw count tables suitable for input into DESeq2 or edgeR.</li>
+    <li>Understand stranded vs unstranded read counting modes.</li>
+    <li>Perform sanity checks and compare featureCounts vs HTSeq outputs.</li>
+  </ul>
+
+</div>
+
+</body>
+</html>
